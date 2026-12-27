@@ -1,5 +1,5 @@
 'use strict';
-const SEED_VERSION=4;
+const SEED_VERSION=5;
 function seed(){
   let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(r()*a.length)],int=(a,b)=>a+Math.floor(r()*(b-a+1));
   const day=n=>{const d=NOW();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
@@ -30,7 +30,7 @@ function seed(){
   const loc=[];for(let i=1;i<=14;i++)loc.push({id:i,biz:pick(names),city:pick(cities),address:int(1,99)+' '+pick(['Linden','Mühlen','Bahnhof','Garten'])+'strasse',status:i<=3?'pending':pick(['active','active','active','removed']),added:day(int(0,60)),pkg:pick(['Business','Business','Pro'])});
   const scans=[];for(let i=1;i<=18;i++)scans.push({id:i,venue:pick(names),who:pick(first)+' (employee)',guest:pick(first)+' '+pick(last),reason:pick(['Same guest scanned 3 times','Scan outside opening hours','Many scans in 1 minute','Guest far from venue']),when:day(int(0,10)),status:i<=6?'flagged':pick(['dismissed','actioned'])});
   const awards=[];['November','December'].forEach((m,mi)=>cats.slice(0,6).forEach(c=>awards.push({id:awards.length+1,month:m+' 2026',cat:c,winner:pick(names),score:int(80,98),status:mi?'draft':'published'})));
-  const team=[{id:1,name:'Nora Weiss',email:'nora@conactivy.app',role:'Owner',status:'active',last:'Today'},{id:2,name:'Ben Okafor',email:'ben@conactivy.app',role:'Support',status:'active',last:'Today'},{id:3,name:'Lina Hart',email:'lina@conactivy.app',role:'Finance',status:'active',last:'Yesterday'},{id:4,name:'Marc Voss',email:'marc@conactivy.app',role:'Moderator',status:'active',last:'3 days ago'}];
+  const team=[{id:1,name:'Domi Leva',email:'domi@conactivy.app',role:'Owner',status:'active',last:'Today'},{id:2,name:'Basti',email:'basti@conactivy.app',role:'Owner',status:'active',last:'Today'},{id:5,name:'Ben Okafor',email:'ben@conactivy.app',role:'Support',status:'active',last:'Today'},{id:3,name:'Lina Hart',email:'lina@conactivy.app',role:'Finance',status:'active',last:'Yesterday'},{id:4,name:'Marc Voss',email:'marc@conactivy.app',role:'Moderator',status:'active',last:'3 days ago'}];
   const emails=['Welcome','Verify email','Reset password','Premium receipt','Business approved','Business receipt','Heatwave approved','Payment failed','Plan cancelled','Ad approved','Ad rejected','Trial ending'].map((n,i)=>({id:i+1,name:n,subject:n==='Welcome'?'Welcome to Conactivy, {{name}}':'Conactivy: '+n.toLowerCase(),body:'Hi {{name}},\n\nThis is the “'+n+'” email. Edit the text and save.\n\nThe Conactivy team',on:true}));
   const subs=biz.filter(b=>b.status==='live').map((b,i)=>({id:b.id,biz:b.name,pkg:b.pkg,status:['active','active','active','trial','past due','active','cancelled'][i%7],renews:day(-int(1,30)),since:day(int(30,400)),note:''}));
   const emps=[];biz.filter(b=>b.status==='live').slice(0,16).forEach((b,i)=>{emps.push({id:i+1,name:pick(first)+' '+pick(last),venue:b.name,role:pick(['Scanner','Manager','Scanner']),status:i%9===8?'suspended':'active',last:day(int(0,6)),scans:int(5,420)})});
@@ -52,6 +52,6 @@ function seed(){
    privacy:{occMin:30,groupMin:10,mapMin:50,forecastDays:60,showBusy:true,anonymise:true},
    adrules:{noHealth:true,noAlcoholMinors:true,noPolitics:true,label:true,maxPerDay:3,review:true},
    broadcasts:[{id:1,title:'Heatwave tonight',to:'Berlin users',sent:'2026-12-20T18:00',n:5240,status:'published'},{id:2,title:'Christmas market open',to:'All users',sent:'2026-12-15T10:00',n:18420,status:'published'},{id:3,title:'New: Challenges for bars',to:'Businesses',sent:'2026-12-10T09:00',n:62,status:'published'}],
-   audit:[{t:'2026-12-27T16:40',who:'Nora Weiss',action:'Approved business',target:'Sundial Café',detail:''},{t:'2026-12-27T15:10',who:'Ben Okafor',action:'Removed story',target:'Story #14',detail:'Spam'},{t:'2026-12-26T11:05',who:'Lina Hart',action:'Refunded payment',target:'INV-2011',detail:'€120'},{t:'2026-12-24T09:30',who:'Nora Weiss',action:'Changed setting',target:'Ad price per 1,000',detail:'€10 → €12'}],
+   audit:[{t:'2026-12-27T16:40',who:'Domi Leva',action:'Approved business',target:'Sundial Café',detail:''},{t:'2026-12-27T15:10',who:'Ben Okafor',action:'Removed story',target:'Story #14',detail:'Spam'},{t:'2026-12-26T11:05',who:'Lina Hart',action:'Refunded payment',target:'INV-2011',detail:'€120'},{t:'2026-12-24T09:30',who:'Domi Leva',action:'Changed setting',target:'Ad price per 1,000',detail:'€10 → €12'}],
    traffic:{labels:Array.from({length:30},(_,i)=>(i+1)+' Dec'),checkins:Array.from({length:30},(_,i)=>Math.round(450+i*9+Math.sin(i/2)*120+r()*60)),users:[3,10,17,24,1,8,15,22].map(()=>int(500,1300))}};
 }
