@@ -1,5 +1,5 @@
 'use strict';
-const SEED_VERSION=1;
+const SEED_VERSION=2;
 function seed(){
   let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(r()*a.length)],int=(a,b)=>a+Math.floor(r()*(b-a+1));
   const day=n=>{const d=NOW();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
@@ -40,6 +40,8 @@ function seed(){
    levels:Array.from({length:10},(_,i)=>({lv:i+1,xp:i*900,name:['Newcomer','Explorer','Local','Regular','Insider','Trendsetter','Connector','Icon','Legend','Mythic'][i]})),
    rank:{checkins:40,unique:25,rating:15,events:10,stories:10,antiFraud:true,decay:30},
    flags:{stories:true,heatwaves:true,ads:true,challenges:true,highlights:true,forecasts:true,multiLoc:true,employees:true,nationalRank:true,occupancy:true,premium:true,calls:true},
+   settings:{supportEmail:'support@conactivy.app',timezone:'Europe/Berlin',currency:'EUR',sessionHours:12,require2fa:true,weeklyDigest:true},
+   roles:null,
    maint:{on:false,msg:'We’re making Conactivy better. Back in a few minutes.',start:'',end:''},
    pkgs:[{id:1,name:'Basic',price:120,locs:1,staff:2,stats:'Basic',ads:false,fc:false},{id:2,name:'Pro',price:250,locs:1,staff:10,stats:'Extended',ads:true,fc:false},{id:3,name:'Business',price:590,locs:5,staff:50,stats:'Extended + forecasts',ads:true,fc:true}],
    addons:[{id:1,name:'Extra location',price:79,on:true},{id:2,name:'Extra 5 employees',price:19,on:true},{id:3,name:'Monthly report by email',price:9,on:true},{id:4,name:'Priority support',price:29,on:false}],
