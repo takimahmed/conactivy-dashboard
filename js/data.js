@@ -1,5 +1,5 @@
 'use strict';
-const SEED_VERSION=3;
+const SEED_VERSION=4;
 function seed(){
   let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(r()*a.length)],int=(a,b)=>a+Math.floor(r()*(b-a+1));
   const day=n=>{const d=NOW();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
@@ -41,7 +41,7 @@ function seed(){
    rules:{banned:'scam, free money, adult',photoRule:'Real photos of the venue only',storyMax:20,minAge:16,autoHide:3},
    rewards:{perCheckin:1,daily:1,minRedeem:10,expire:365,heatwaveMax:5,verify:true},
    levels:Array.from({length:10},(_,i)=>({lv:i+1,xp:i*900,name:['Newcomer','Explorer','Local','Regular','Insider','Trendsetter','Connector','Icon','Legend','Mythic'][i]})),
-   rank:{checkins:40,unique:25,rating:15,events:10,stories:10,antiFraud:true,decay:30},
+   rank:{visitors:25,interactions:25,ratings:20,events:15,retention:15,antiFraud:true,decay:30},
    flags:{stories:true,heatwaves:true,ads:true,challenges:true,highlights:true,forecasts:true,multiLoc:true,employees:true,nationalRank:true,occupancy:true,premium:true,calls:true},
    settings:{supportEmail:'support@conactivy.app',timezone:'Europe/Berlin',currency:'EUR',sessionHours:12,require2fa:true,weeklyDigest:true},
    roles:null,

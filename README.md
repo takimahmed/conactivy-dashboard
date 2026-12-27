@@ -8,3 +8,7 @@ A working admin dashboard in plain HTML, CSS and JavaScript. No build step, no d
 - Sample data stays in your browser (localStorage). "Reset demo data" on the Overview page restores it.
 
 Fonts load from Google Fonts. All names, prices and numbers are sample content.
+
+## Documents for developers
+- `docs/CLIENT_REQUIREMENTS.md`: the client's requirements (PRD)
+- `docs/DEVELOPER_NOTES.md`: what is demo and what to build, pages, rules, decisions, open questions
