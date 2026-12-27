@@ -1,5 +1,5 @@
 'use strict';
-const SEED_VERSION=2;
+const SEED_VERSION=3;
 function seed(){
   let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(r()*a.length)],int=(a,b)=>a+Math.floor(r()*(b-a+1));
   const day=n=>{const d=NOW();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
@@ -32,7 +32,10 @@ function seed(){
   const awards=[];['November','December'].forEach((m,mi)=>cats.slice(0,6).forEach(c=>awards.push({id:awards.length+1,month:m+' 2026',cat:c,winner:pick(names),score:int(80,98),status:mi?'draft':'published'})));
   const team=[{id:1,name:'Nora Weiss',email:'nora@conactivy.app',role:'Owner',status:'active',last:'Today'},{id:2,name:'Ben Okafor',email:'ben@conactivy.app',role:'Support',status:'active',last:'Today'},{id:3,name:'Lina Hart',email:'lina@conactivy.app',role:'Finance',status:'active',last:'Yesterday'},{id:4,name:'Marc Voss',email:'marc@conactivy.app',role:'Moderator',status:'active',last:'3 days ago'}];
   const emails=['Welcome','Verify email','Reset password','Premium receipt','Business approved','Business receipt','Heatwave approved','Payment failed','Plan cancelled','Ad approved','Ad rejected','Trial ending'].map((n,i)=>({id:i+1,name:n,subject:n==='Welcome'?'Welcome to Conactivy, {{name}}':'Conactivy: '+n.toLowerCase(),body:'Hi {{name}},\n\nThis is the “'+n+'” email. Edit the text and save.\n\nThe Conactivy team',on:true}));
-  return {v:SEED_VERSION,biz,heat,promos,ads,rep,ev,st,hl,ch,users,req,pay,loc,scans,awards,team,emails,
+  const subs=biz.filter(b=>b.status==='live').map((b,i)=>({id:b.id,biz:b.name,pkg:b.pkg,status:['active','active','active','trial','past due','active','cancelled'][i%7],renews:day(-int(1,30)),since:day(int(30,400)),note:''}));
+  const emps=[];biz.filter(b=>b.status==='live').slice(0,16).forEach((b,i)=>{emps.push({id:i+1,name:pick(first)+' '+pick(last),venue:b.name,role:pick(['Scanner','Manager','Scanner']),status:i%9===8?'suspended':'active',last:day(int(0,6)),scans:int(5,420)})});
+  const tips=[{id:1,name:'Quiet hours: suggest a Heatwave',desc:'When a weekday evening has under 40% of the usual visits.',on:true,limit:40},{id:2,name:'Rising star: suggest a challenge',desc:'When check-ins grow 20% two weeks in a row.',on:true,limit:20},{id:3,name:'Low repeat visits: suggest a loyalty challenge',desc:'When fewer than 25% of guests come back.',on:true,limit:25},{id:4,name:'Quiet weekday: suggest a promotion',desc:'When a weekday is 30% below the average weekday.',on:false,limit:30},{id:5,name:'Event reminder',desc:'When an event has fewer than 10 people going 2 days before.',on:true,limit:10}];
+  return {v:SEED_VERSION,subs,emps,tips,biz,heat,promos,ads,rep,ev,st,hl,ch,users,req,pay,loc,scans,awards,team,emails,
    cats:cats.map((c,i)=>({id:i+1,name:c,on:i!==7,venues:int(8,120)})),
    cities:cities.map((c,i)=>({id:i+1,name:c,on:i<7,launch:i<7?'2026-0'+(i+1):'Planned',venues:int(5,160)})),
    rules:{banned:'scam, free money, adult',photoRule:'Real photos of the venue only',storyMax:20,minAge:16,autoHide:3},

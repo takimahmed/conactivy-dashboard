@@ -2,7 +2,7 @@
 function get(p){return p.split('.').reduce((o,k)=>o&&o[k],DB)}
 function setPath(p,v){const k=p.split('.');const last=k.pop();const o=k.reduce((o,x)=>o[x],DB);const old=o[last];o[last]=v;return old}
 const LOCKED=['adrules.label'];
-const PERM_OF=p=>/^(pkgs|addons|price)\./.test(p)?'packages':/^adrules/.test(p)?'ads':'*';
+const PERM_OF=p=>/^(pkgs|addons|price)\./.test(p)?'packages':/^tips\./.test(p)?'*':/^adrules/.test(p)?'ads':'*';
 ACT.bind=(path,el)=>{const perm=PERM_OF(path);if(!need(perm)){render();return}
   let v=el.type==='checkbox'?el.checked:el.type==='number'||el.type==='range'?Number(el.value):el.value;
   if(el.type==='number'){const mn=el.min!==''?Number(el.min):-Infinity,mx=el.max!==''?Number(el.max):Infinity;if(isNaN(v)||v<mn||v>mx){toast('Enter a number'+(mn>-Infinity?' from '+mn:'')+(mx<Infinity?' to '+mx:'')+'.');render();return}}
